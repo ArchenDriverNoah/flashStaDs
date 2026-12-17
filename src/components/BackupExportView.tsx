@@ -120,7 +120,7 @@ export function BackupExportView({
   };
 
   return (
-    <div style={{ display: 'grid', gap: '20px' }}>
+    <div className="viewStack">
       <div className="pageHeader">
         <div>
           <h1 className="pageTitle">Backup, Restore & Share</h1>
@@ -147,9 +147,17 @@ export function BackupExportView({
       )}
 
       <div className="twoColumnGrid">
-        <div className="surfaceCard" style={{ display: 'grid', gap: '14px' }}>
-          <h2 style={{ margin: 0, fontSize: '17px' }}>Full Collection Backup</h2>
-          <p style={{ margin: 0, color: 'var(--textSecondary)', fontSize: '13.5px', lineHeight: 1.55 }}>
+        <div className="surfaceCard surfaceCardStack">
+          <div>
+            <span className="eyebrow">Local Archive</span>
+            <h2 className="sectionHeading" style={{ marginTop: '4px' }}>
+              Full Collection Backup
+            </h2>
+          </div>
+          <p
+            className="tabularNums"
+            style={{ margin: 0, color: 'var(--textSecondary)', fontSize: '0.9rem', lineHeight: 1.6 }}
+          >
             Includes all {collection.folders.length} folders, {collection.topics.length} topic
             tags, {collection.cards.length} cards (with FSRS stability/difficulty/due state),
             and {collection.reviewLogs.length} review log entries.
@@ -166,9 +174,14 @@ export function BackupExportView({
           </div>
         </div>
 
-        <div className="surfaceCard" style={{ display: 'grid', gap: '14px' }}>
-          <h2 style={{ margin: 0, fontSize: '17px' }}>Share Deck with Classmates</h2>
-          <p style={{ margin: 0, color: 'var(--textSecondary)', fontSize: '13.5px', lineHeight: 1.55 }}>
+        <div className="surfaceCard surfaceCardStack">
+          <div>
+            <span className="eyebrow">Collaboration</span>
+            <h2 className="sectionHeading" style={{ marginTop: '4px' }}>
+              Share Deck with Classmates
+            </h2>
+          </div>
+          <p style={{ margin: 0, color: 'var(--textSecondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
             Exports a clean external-deck JSON (front, back, topicTags, suggestedSubjectFolder)
             without your personal FSRS review history so others can import it directly.
           </p>
@@ -201,9 +214,14 @@ export function BackupExportView({
         </div>
       </div>
 
-      <div className="surfaceCard" style={{ display: 'grid', gap: '14px' }}>
+      <div className="surfaceCard surfaceCardStack">
         <div className="modalHeader" style={{ flexWrap: 'wrap' }}>
-          <h2 style={{ margin: 0, fontSize: '17px' }}>Restore or Merge Backup JSON</h2>
+          <div>
+            <span className="eyebrow">Recovery</span>
+            <h2 className="sectionHeading" style={{ marginTop: '4px' }}>
+              Restore or Merge Backup JSON
+            </h2>
+          </div>
           <label className="btn btnSm" style={{ cursor: 'pointer' }}>
             <Upload size={14} />
             Load Backup File

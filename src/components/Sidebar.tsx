@@ -65,20 +65,22 @@ export function Sidebar({
     <aside className="sidebarPanel">
       <div className="brandRow">
         <div className="brandIdentity">
-          <div className="brandMark">fS</div>
-          <div>
+          <div className="brandTitleLine">
+            <span className="brandStatusDot" aria-hidden="true" />
             <h1 className="brandTitle">{appConfig.appName}</h1>
-            <p className="brandSubtitle">FSRS Lecture Flashcards</p>
           </div>
+          <p className="brandSubtitle">FSRS Lecture Flashcards</p>
         </div>
 
         <button
           type="button"
-          className="iconActionBtn"
+          className="themeTogglePill"
           title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           onClick={onToggleTheme}
         >
-          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+          <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
       </div>
 

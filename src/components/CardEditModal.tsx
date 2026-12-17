@@ -184,17 +184,7 @@ export function CardEditModal({
           </div>
 
           {card && (
-            <div
-              style={{
-                padding: '12px 14px',
-                borderRadius: 'var(--radiusMd)',
-                background: 'var(--bgSurfaceElevated)',
-                border: '1px solid var(--borderSubtle)',
-                display: 'grid',
-                gap: '8px',
-                fontSize: '12.5px',
-              }}
-            >
+            <div className="fsrsInfoBox">
               <div style={{ color: 'var(--textSecondary)' }}>
                 <strong>FSRS Scheduling Preserved:</strong> State{' '}
                 <code>{card.scheduling.state}</code> · Reps{' '}

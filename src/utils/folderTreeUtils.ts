@@ -1,14 +1,14 @@
 import type { Flashcard, FolderTreeNode, SubjectFolder } from '../types/flashcardTypes';
 
 export const folderPaletteColors = [
-  '#3b82f6',
-  '#8b5cf6',
-  '#10b981',
-  '#f59e0b',
-  '#ec4899',
-  '#06b6d4',
-  '#f97316',
-  '#6366f1',
+  '#527b75',
+  '#81a98a',
+  '#6c8391',
+  '#a68458',
+  '#9c6862',
+  '#6e806a',
+  '#85758a',
+  '#628588',
 ];
 
 export function pickFolderColor(indexHint: number): string {

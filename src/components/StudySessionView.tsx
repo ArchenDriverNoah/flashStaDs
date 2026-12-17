@@ -5,7 +5,6 @@ import {
   Pencil,
   Play,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react';
 import { getIntervalPreviews } from '../scheduler/fsrsScheduler';
 import type {
@@ -282,28 +281,26 @@ export function StudySessionView({
 
     return (
       <div className="studyStage">
-        <div className="pageHeader">
-          <div>
-            <h1 className="pageTitle">Active Study Session</h1>
-            <p className="pageDescription">
-              Reviewed {reviewedCount} · Remaining {sessionQueue.length} ·{' '}
-              <span className="kbdHint">Space</span> flip ·{' '}
-              <span className="kbdHint">1</span>–<span className="kbdHint">4</span> rate ·{' '}
-              <span className="kbdHint">E</span> edit
-            </p>
+        <div className="studyTopBar">
+          <div className="studyProgressMeta">
+            <span className="eyebrow">Active Study</span>
+            <span className="studyProgressNumbers">
+              Reviewed <strong>{reviewedCount}</strong> · Remaining{' '}
+              <strong>{sessionQueue.length}</strong>
+            </span>
           </div>
           <div className="headerActions">
             <button
               type="button"
-              className="btn"
+              className="btn btnSm"
               onClick={() => onEditCard(currentCard)}
             >
-              <Pencil size={15} />
+              <Pencil size={14} />
               Edit Card
             </button>
             <button
               type="button"
-              className="btn"
+              className="btn btnSm"
               onClick={() =>
                 finishSession(
                   reviewedCount,
@@ -324,7 +321,7 @@ export function StudySessionView({
 
         <div className="flashcardFrame">
           <div className="cardMetaRow">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
               <span className="countBadge">
                 {formatFolderBreadcrumbPath(folders, currentCard.subjectFolderId)}
               </span>
@@ -347,8 +344,8 @@ export function StudySessionView({
               >
                 {currentCard.scheduling.state}
               </span>
-              <span style={{ fontSize: '12px', color: 'var(--textMuted)' }}>
-                Reps: {currentCard.scheduling.reps} · S:{' '}
+              <span className="cardMetaStats">
+                Reps {currentCard.scheduling.reps} · S{' '}
                 {currentCard.scheduling.stability.toFixed(1)}d
               </span>
             </div>
@@ -374,15 +371,12 @@ export function StudySessionView({
           {!isRevealed ? (
             <button
               type="button"
-              className="btn btnPrimary"
-              style={{ width: '100%', padding: '14px' }}
+              className="btn btnPrimary showAnswerBtn"
               onClick={() => setIsRevealed(true)}
             >
-              <Eye size={17} />
-              Show Answer
-              <span className="kbdHint" style={{ marginLeft: '6px' }}>
-                Space
-              </span>
+              <Eye size={16} />
+              <span>Show Answer</span>
+              <span className="kbdHint">Space</span>
             </button>
           ) : (
             intervalPreviews && (
@@ -398,10 +392,8 @@ export function StudySessionView({
                       onClick={() => handleRateCard(ratingKey)}
                     >
                       <span className="ratingLabel">
-                        <span className="kbdHint" style={{ marginRight: '6px' }}>
-                          {option.shortcutKey}
-                        </span>
-                        {option.label}
+                        <span className="kbdHint">{option.shortcutKey}</span>
+                        <span>{option.label}</span>
                       </span>
                       <span className="ratingInterval">{option.intervalLabel}</span>
                     </button>
@@ -411,12 +403,26 @@ export function StudySessionView({
             )
           )}
         </div>
+
+        <div className="studyFooterHint">
+          <span className="studyFooterHintGroup">
+            <span className="kbdHint">Space</span> flip
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="studyFooterHintGroup">
+            <span className="kbdHint">1</span>–<span className="kbdHint">4</span> rate
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="studyFooterHintGroup">
+            <span className="kbdHint">E</span> edit
+          </span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{ display: 'grid', gap: '20px' }}>
+    <div className="viewStack">
       <div className="pageHeader">
         <div>
           <h1 className="pageTitle">Study & Filter</h1>
@@ -449,13 +455,16 @@ export function StudySessionView({
       </div>
 
       {summaryStats && (
-        <div className="surfaceCard" style={{ borderColor: 'rgba(52, 211, 153, 0.4)' }}>
-          <div className="modalHeader" style={{ marginBottom: '12px' }}>
+        <div className="surfaceCard surfaceCardStack summaryCard">
+          <div className="modalHeader">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <CheckCircle2 size={22} color="var(--statusGood)" />
+              <CheckCircle2 size={20} color="var(--statusGood)" />
               <div>
-                <h2 style={{ margin: 0, fontSize: '18px' }}>Session Summary</h2>
-                <p style={{ margin: 0, fontSize: '13px', color: 'var(--textSecondary)' }}>
+                <h2 className="sectionHeading">Session Summary</h2>
+                <p
+                  className="tabularNums"
+                  style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--textSecondary)' }}
+                >
                   Completed {summaryStats.reviewedCount}{' '}
                   {summaryStats.reviewedCount === 1 ? 'review' : 'reviews'} · Avg{' '}
                   {summaryStats.averageDurationSeconds}s / card
@@ -478,13 +487,13 @@ export function StudySessionView({
             </div>
             <div className="statTile">
               <span className="statLabel">Retention / Pass Rate</span>
-              <span className="statValue" style={{ color: 'var(--statusGood)' }}>
+              <span className="statValue statValueGood">
                 {summaryStats.accuracyPercent}%
               </span>
             </div>
             <div className="statTile">
               <span className="statLabel">Ratings Breakdown</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, marginTop: '4px' }}>
+              <span className="statBreakdown">
                 Again {summaryStats.ratingCounts.again} · Hard {summaryStats.ratingCounts.hard}{' '}
                 · Good {summaryStats.ratingCounts.good} · Easy {summaryStats.ratingCounts.easy}
               </span>
@@ -513,13 +522,13 @@ export function StudySessionView({
         </div>
         <div className="statTile">
           <span className="statLabel">Due Now</span>
-          <span className="statValue" style={{ color: 'var(--accentPrimary)' }}>
+          <span className="statValue statValueAccent">
             {dueMatchingCards.length}
           </span>
         </div>
         <div className="statTile">
           <span className="statLabel">New Cards</span>
-          <span className="statValue" style={{ color: 'var(--statusEasy)' }}>
+          <span className="statValue">
             {scopeCounts.newCount}
           </span>
         </div>
@@ -532,49 +541,48 @@ export function StudySessionView({
       </div>
 
       {cards.length === 0 ? (
-        <div className="surfaceCard" style={{ textAlign: 'center', padding: '36px 24px' }}>
-          <Sparkles size={28} color="var(--accentPrimary)" />
-          <h3 style={{ margin: '10px 0 6px' }}>Your flashcard collection is empty</h3>
-          <p style={{ margin: '0 0 16px', color: 'var(--textSecondary)' }}>
+        <div className="surfaceCard emptyStateCard">
+          <span className="eyebrow">Empty Collection</span>
+          <h3 className="sectionHeading">Your flashcard collection is empty</h3>
+          <p>
             Generate a JSON lecture deck externally with Gemini or another LLM and import it in
             seconds.
           </p>
           <button
             type="button"
             className="btn btnPrimary"
+            style={{ marginTop: '6px' }}
             onClick={onNavigateToImport}
           >
             Open Create & Import Guide
           </button>
         </div>
       ) : filteredCards.length === 0 ? (
-        <div className="surfaceCard" style={{ textAlign: 'center', padding: '28px 20px' }}>
-          <p style={{ margin: 0, color: 'var(--textSecondary)' }}>
-            No cards match your current folder, topic, status, or search filters.
-          </p>
+        <div className="surfaceCard emptyStateCard">
+          <p>No cards match your current folder, topic, status, or search filters.</p>
         </div>
       ) : (
-        <div className="surfaceCard" style={{ display: 'grid', gap: '12px' }}>
+        <div className="surfaceCard surfaceCardStack">
           <div
             style={{
               display: 'flex',
-              alignItems: 'center',
+              alignItems: 'baseline',
               justifyContent: 'space-between',
               gap: '12px',
+              flexWrap: 'wrap',
             }}
           >
-            <h3 style={{ margin: 0, fontSize: '15px' }}>
+            <h3 className="sectionHeading tabularNums">
               Queue Preview ({filteredCards.length}{' '}
               {filteredCards.length === 1 ? 'card' : 'cards'})
             </h3>
-            <span style={{ fontSize: '12.5px', color: 'var(--textMuted)' }}>
-              Ordered by due status and FSRS priority
-            </span>
+            <span className="eyebrow">Ordered by due status &amp; FSRS priority</span>
           </div>
 
           <div className="cardsTableList">
-            {allMatchingSorted.slice(0, 8).map((card) => (
+            {allMatchingSorted.slice(0, 8).map((card, index) => (
               <div key={card.id} className="cardBrowserItem">
+                <span className="cardIndexNum">{String(index + 1).padStart(2, '0')}</span>
                 <div className="cardBrowserMain">
                   <div className="cardBrowserFront">{card.front}</div>
                   <div className="cardBrowserMeta">

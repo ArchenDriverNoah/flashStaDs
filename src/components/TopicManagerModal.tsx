@@ -80,19 +80,7 @@ export function TopicManagerModal({
                 const usageCount = countCardsWithTopic(topic.id);
 
                 return (
-                  <div
-                    key={topic.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '10px',
-                      padding: '8px 12px',
-                      borderRadius: 'var(--radiusMd)',
-                      border: '1px solid var(--borderSubtle)',
-                      background: 'var(--bgSurfaceElevated)',
-                    }}
-                  >
+                  <div key={topic.id} className="topicManageRow">
                     {isEditing ? (
                       <input
                         className="inputField"

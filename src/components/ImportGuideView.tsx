@@ -7,7 +7,6 @@ import {
   FileJson,
   FolderPlus,
   Plus,
-  Sparkles,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -172,7 +171,7 @@ export function ImportGuideView({
   const selectedCount = reviewRows.filter((row) => row.include).length;
 
   return (
-    <div style={{ display: 'grid', gap: '20px' }}>
+    <div className="viewStack">
       <div className="pageHeader">
         <div>
           <h1 className="pageTitle">Create & Import Deck</h1>
@@ -204,11 +203,11 @@ export function ImportGuideView({
         </div>
       )}
 
-      <div className="surfaceCard" style={{ display: 'grid', gap: '14px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Sparkles size={18} color="var(--accentPrimary)" />
-          <h2 style={{ margin: 0, fontSize: '17px' }}>
-            Step-by-Step External Creation Workflow
+      <div className="surfaceCard surfaceCardStack">
+        <div>
+          <span className="eyebrow">Workflow</span>
+          <h2 className="sectionHeading" style={{ marginTop: '4px' }}>
+            Step-by-Step External Creation
           </h2>
         </div>
 
@@ -217,10 +216,10 @@ export function ImportGuideView({
             margin: 0,
             paddingLeft: '20px',
             display: 'grid',
-            gap: '6px',
+            gap: '8px',
             color: 'var(--textSecondary)',
-            fontSize: '13.5px',
-            lineHeight: 1.55,
+            fontSize: '0.92rem',
+            lineHeight: 1.65,
           }}
         >
           <li>
@@ -240,9 +239,9 @@ export function ImportGuideView({
       </div>
 
       <div className="twoColumnGrid">
-        <div className="surfaceCard" style={{ display: 'grid', gap: '12px' }}>
+        <div className="surfaceCard surfaceCardStack">
           <div className="modalHeader">
-            <h3 style={{ margin: 0, fontSize: '15.5px' }}>
+            <h3 className="sectionHeading">
               LLM / Gemini Prompt Template
             </h3>
             <button
@@ -259,10 +258,10 @@ export function ImportGuideView({
           </pre>
         </div>
 
-        <div className="surfaceCard" style={{ display: 'grid', gap: '12px' }}>
+        <div className="surfaceCard surfaceCardStack">
           <div className="modalHeader">
-            <h3 style={{ margin: 0, fontSize: '15.5px' }}>
-              JSON Schema & Example Deck
+            <h3 className="sectionHeading">
+              JSON Schema &amp; Example Deck
             </h3>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button
@@ -291,11 +290,11 @@ export function ImportGuideView({
         </div>
       </div>
 
-      <div className="surfaceCard" style={{ display: 'grid', gap: '14px' }}>
+      <div className="surfaceCard surfaceCardStack">
         <div className="modalHeader" style={{ flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <FileJson size={18} color="var(--accentPrimary)" />
-            <h2 style={{ margin: 0, fontSize: '17px' }}>Upload or Paste Deck JSON</h2>
+            <FileJson size={17} color="var(--accentPrimary)" />
+            <h2 className="sectionHeading">Upload or Paste Deck JSON</h2>
           </div>
 
           <label className="btn btnSm" style={{ cursor: 'pointer' }}>
@@ -367,14 +366,14 @@ export function ImportGuideView({
       </div>
 
       {parsedDeck && (
-        <div className="surfaceCard" style={{ display: 'grid', gap: '16px' }}>
+        <div className="surfaceCard surfaceCardStack">
           <div className="modalHeader" style={{ flexWrap: 'wrap' }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: '18px' }}>
-                Review & Adjust Before Import ({selectedCount} selected)
+              <h2 className="sectionHeading tabularNums">
+                Review &amp; Adjust Before Import ({selectedCount} selected)
               </h2>
               {parsedDeck.deckTitle && (
-                <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--textSecondary)' }}>
+                <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: 'var(--textSecondary)' }}>
                   Deck: {parsedDeck.deckTitle}
                 </p>
               )}
@@ -512,8 +511,8 @@ export function ImportGuideView({
                         )
                       }
                     />
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--textMuted)' }}>
-                      CARD #{index + 1}
+                    <span className="eyebrow tabularNums">
+                      Card {String(index + 1).padStart(2, '0')}
                     </span>
                     {row.suggestedSubjectFolder && (
                       <span className="countBadge">{row.suggestedSubjectFolder}</span>

@@ -54,9 +54,9 @@ export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = localStorage.getItem(`${appConfig.storageKeyPrefix}Theme`);
-      return saved === 'light' ? 'light' : 'dark';
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -102,18 +102,7 @@ export function App() {
   };
 
   if (!isLoaded) {
-    return (
-      <div
-        style={{
-          minHeight: '100vh',
-          display: 'grid',
-          placeItems: 'center',
-          color: 'var(--textSecondary)',
-        }}
-      >
-        Loading flashcard collection...
-      </div>
-    );
+    return <div className="loadingScreen">Loading flashcard collection...</div>;
   }
 
   return (

@@ -53,7 +53,7 @@ export function StudyFilterBar({
     filter.searchQuery.trim().length > 0;
 
   return (
-    <div className="surfaceCard" style={{ display: 'grid', gap: '16px' }}>
+    <div className="surfaceCard surfaceCardStack">
       <div className="filterGrid">
         <div>
           <label className="fieldLabel" htmlFor="filterFolderSelect">
@@ -164,10 +164,8 @@ export function StudyFilterBar({
         </div>
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--textMuted)' }}>
-          STATUS:
-        </span>
+      <div className="filterSectionRow">
+        <span className="eyebrow">Status</span>
         <div className="statusPillsRow">
           {statusOptions.map((option) => {
             const isActive = filter.status === option.value;
@@ -191,7 +189,14 @@ export function StudyFilterBar({
         </div>
       </div>
 
-      <div style={{ display: 'grid', gap: '8px' }}>
+      <div
+        style={{
+          display: 'grid',
+          gap: '10px',
+          paddingTop: '14px',
+          borderTop: '1px solid var(--borderSubtle)',
+        }}
+      >
         <div
           style={{
             display: 'flex',
@@ -202,9 +207,7 @@ export function StudyFilterBar({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--textMuted)' }}>
-              TOPICS:
-            </span>
+            <span className="eyebrow">Topics</span>
             {filter.topicIds.length > 1 && (
               <button
                 type="button"

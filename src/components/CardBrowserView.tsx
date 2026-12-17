@@ -73,7 +73,7 @@ export function CardBrowserView({
   };
 
   return (
-    <div style={{ display: 'grid', gap: '20px' }}>
+    <div className="viewStack">
       <div className="pageHeader">
         <div>
           <h1 className="pageTitle">Card Browser</h1>
@@ -110,17 +110,16 @@ export function CardBrowserView({
       />
 
       {filteredCards.length === 0 ? (
-        <div className="surfaceCard" style={{ textAlign: 'center', padding: '32px' }}>
-          <p style={{ margin: 0, color: 'var(--textSecondary)' }}>
-            No cards match the active filters.
-          </p>
+        <div className="surfaceCard emptyStateCard">
+          <p>No cards match the active filters.</p>
         </div>
       ) : (
         <div className="cardsTableList">
-          {filteredCards.map((card) => {
+          {filteredCards.map((card, index) => {
             const dueNow = isCardDue(card);
             return (
               <div key={card.id} className="cardBrowserItem">
+                <span className="cardIndexNum">{String(index + 1).padStart(2, '0')}</span>
                 <div className="cardBrowserMain">
                   <div className="cardBrowserFront">{card.front}</div>
                   <div className="cardBrowserBack">{card.back}</div>
